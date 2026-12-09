@@ -88,6 +88,18 @@
   #rideHud .mcap .mn2 { display: inline-block; background: rgba(255,209,102,.16); color: #ffe7a3; border-radius: 4px; padding: 0 6px; margin-left: 4px; font-size: 11.5px; }
   #rideHud .pass { color: #9fd6ff; font-weight: 400; font-size: 13px; }
   .mtl rt { font-size: 0.62em; font-weight: 500; } .mtl .n { line-height: 1.05; }
+  #menu .card.multi { border-color: #ffc36b; } #menu .card.multi b { color: #ffd79a; }
+  #menu .lp.sel { outline: 2px solid #ffc36b; background: rgba(255,195,107,.18); position: relative; }
+  #menu .lp.sel::after { content: attr(data-n); position: absolute; top: 4px; right: 6px; background: #ffc36b; color: #111; font-weight: 700; font-size: 12px; border-radius: 9px; padding: 0 6px; }
+  #msel { position: sticky; top: 0; z-index: 3; background: rgba(20,26,38,.97); border: 1px solid #ffc36b; border-radius: 10px; padding: 8px 10px; margin: 8px 0; }
+  #msel .mshint { color: var(--sub); font-size: 13px; }
+  #msel .msl { display: flex; flex-wrap: wrap; gap: 5px; max-height: 92px; overflow-y: auto; }
+  #msel .mchip { display: inline-flex; align-items: center; gap: 3px; background: rgba(255,255,255,.08); border: 1px solid var(--line); border-radius: 14px; padding: 1px 4px 1px 8px; font-size: 13px; }
+  #msel .mchip small { color: var(--sub); margin-left: 3px; } #msel .mchip button { font: inherit; background: none; border: 0; color: #ff9b9b; cursor: pointer; padding: 0 4px; font-weight: 700; }
+  #msel .msf { font-size: 12.5px; color: var(--sub); margin: 6px 0; } #msel .msw { color: #ffcf7a; } #msel .mok { color: #9be39b; }
+  #msel .msb { display: flex; gap: 8px; flex-wrap: wrap; } #msel .btn.go { background: #ffc36b; color: #111; font-weight: 700; }
+  #rideHud .r6 { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--sub); margin-top: 3px; max-height: 40px; overflow-y: auto; }
+  #rideHud .r6 span.cur { color: #ffd79a; font-weight: 700; }
   #mtnName rt { font-size: 0.5em; } .yest rt { opacity: .6; } #rideCard .rc2 rt { font-size: 0.5em; color: #ffe8b8; } #rideHud .r4 rt { font-size: 0.6em; }
   #rideHud .r3 button#rhStop.on, #rideHud .r3 button#rhStory.on { background: #c9f2c1; color: #111; font-weight: 700; }
   .stl.on { background: rgba(60,48,10,0.82); }
@@ -340,7 +352,7 @@
 <div id="modalBack" title="クリックで閉じる"></div>
 <div id="help" class="panel" role="dialog" aria-modal="true" aria-label="ルールと操作">
   <div class="hbar"><h2>関東平野かくれんぼ — ルールと操作</h2><button id="helpX" aria-label="閉じる" title="閉じる（H / Esc）">×</button></div>
-  <div>メニューには「路線かくれんぼ」「車窓の旅」「ずっと乗車」「自由に散策」の4つがあります。</div>
+  <div>メニューには「路線かくれんぼ」「車窓の旅」「ずっと乗車」「えらんだ路線で ずっと乗車」「自由に散策」の5つがあります。</div>
   <h4>ねらい（路線かくれんぼ）</h4>
   <div>選んだ路線のどこかの駅に「隠れ役」がひそんでいます。あなたは「探し役」。9:00にスタート駅を出て、その路線の電車で移動しながら質問で場所を絞り込み、制限時刻までに隠れている駅に降り立てば勝ちです。記録は「かかった時間＋隠れ役が引いた時間ボーナス」で、短いほど上です。記録は保存されません。</div>
   <h4>1. 隠れ場所と移動のきまり</h4>
@@ -368,6 +380,10 @@
   <div>見えている山には名前が出ます。物語が収録された山（📖）が窓から見えると、左上にその山の話が現れます。<b>G</b> で続きと出典を開けます。下の帯には、いま見えている主な山の名前と方角（右手前方など）が出ます。終点に着いたら、折り返して乗ることもできます。画面下の「路線図」には、乗った駅から降りる駅までの駅が並び、🚃 の位置で、いまどの駅に停まっているか、どの駅とどの駅の間を走っているかがわかります。「🚉 各駅停車」（K キー）をオフにすると途中の駅を通過して終点まで止まらずに走り、「📖 お話」（O キー）をオフにすると山のお話が出なくなります（山の名前は出ます）。</div>
   <h4>8. ずっと乗車</h4>
   <div>メニューの「ずっと乗車」で最初の路線を選ぶと（おまかせも可）、端の駅から反対の端へ向かって出発します。終点に着くと、その駅を通るほかの路線に乗り換えて、その路線の遠いほうの終点へ。これを止めるまで続けます。最近乗った路線は選ばれにくくなっています。ほかの路線がない終点では、同じ路線を折り返します。乗車中に <b>N</b>（または「次の駅で乗り換え」）を押すと、次に停まる駅で、ほかの路線に乗り換えます（乗り換えられる路線がない駅は通過して、その先の駅で乗り換えます）。操作は車窓の旅と同じです。乗り換えても、一度読んだ山のお話はくり返し出しません。</div>
+  <h4>8b. えらんだ路線で ずっと乗車</h4>
+  <div>メニューの「えらんだ路線で ずっと乗車」で、乗りたい路線を一覧からクリックして選びます（もう一度クリックで解除・最大30路線・駅名でも絞り込めます）。上の欄に、選んだ順番・駅数・乗り換えでつながっているかが出ます。「出発」を押すと、1番目に選んだ路線の端の駅から乗りはじめます。</div>
+  <div>着いた駅では、選んだ路線のうち、その駅で乗り換えられる路線の中から次の電車を決めます。行き先は、その路線の終点か、選んだほかの路線に乗り換えられる駅です。まだ乗っていない・乗った回数が少ない路線を優先し、来た道をすぐ引き返すのは控えめにしています。選んだ路線以外には乗りません。乗り換えられる路線がない終点では、同じ路線を折り返します。</div>
+  <div>選んだ路線の中に、駅でつながっていないまとまりがあるときは、いま乗っているまとまりの路線を一通り乗ったあと、まだ乗っていないまとまりの路線の端の駅へワープします。乗車中の画面には、選んだ路線と、それぞれに乗った回数が出ます。<b>N</b> の「次の駅で乗り換え」も、選んだ路線の中からだけ選びます。乗り換えできる駅は、このゲームの駅データ（国土数値情報の駅を、同じ駅名で700m以内のものを1つにまとめたもの）で、2つの路線が同じ駅を通るところです。駅名の違う駅への徒歩の乗り換え（たとえば別々の名前の駅どうし）は含みません。</div>
   <div class="note">走行時間は、駅間の距離と路線の種類から計算したこのゲーム独自の目安で、実際の時刻表とは違います。車窓の景色は標高データからつくった地形で、建物や木は描いていません。</div>
   <h4>9. 電車と地形の表示について</h4>
   <div>乗っている間は、その路線の代表的な車両を、色・帯・前面の形・編成の両数（最大16両）をもとにローポリで描いています。同じ正式路線に複数の運転系統がある路線は、乗る区間で車両を変えています（例：東北線の東京〜大宮だけなら京浜東北線のE233系1000番台、それより先は宇都宮線の湘南色）。見やすくするため、車体の幅と高さは実際の約2.2倍、長さはカメラの距離に応じて拡大しています。</div>
@@ -2775,6 +2791,7 @@ function openMenu() {
       <button class="card line" id="mLine"><b>🚃 路線かくれんぼ</b><span>「東武東上線かくれんぼ」のように、1つの路線の中で隠れ役を探します。${lineCandidates().length}路線から選べます。</span></button>
       <button class="card ride" id="mRide"><b>🪟 車窓の旅</b><span>好きな路線の電車にゆっくり乗って、行き先の駅まで車窓をながめます。見えている山のお話も読めます。</span></button>
       <button class="card endless" id="mEndless"><b>♾ ずっと乗車</b><span>終点に着くたびに別の路線へ乗り換えて、どこまでも乗り続けます。好きな路線から始めるか、おまかせで。</span></button>
+      <button class="card multi" id="mMulti"><b>🎯 えらんだ路線で ずっと乗車</b><span>乗りたい路線をいくつか選ぶと、その路線だけを乗り継いで、ずっと乗り続けます。</span></button>
       <button class="card walk" id="mWalk"><b>🥾 自由に散策</b><span>WASDで関東平野を歩き回ります。山の名前と物語、地形の解説を読めます。</span></button>
     </div>
     <div class="mm2"><button class="btn" id="mRules">ルールと操作を読む</button></div>`;
@@ -2782,6 +2799,7 @@ function openMenu() {
   $('mLine').onclick = () => openLinePicker('game');
   $('mRide').onclick = () => openLinePicker('ride');
   $('mEndless').onclick = () => openLinePicker('endless');
+  $('mMulti').onclick = () => openLinePicker('multi');
   $('mRules').onclick = () => toggleHelp();
   $('mWalk').onclick = () => { $('menu').style.display = 'none'; goHome(); canvas.focus(); toast('散策モード：画面下の「メニューへ戻る」ボタンでメニューに戻れます', 4000); $('backMenu').style.display = 'block'; };
 }
@@ -2837,7 +2855,7 @@ function renderStrip() {
 /* ---------- 路線かくれんぼ：路線を選ぶ画面 ---------- */
 let pickDiff = 'normal';
 function openLinePicker(purpose = 'game') {
-  const RIDE_P = purpose === 'ride' || purpose === 'endless', ENDLESS = purpose === 'endless';
+  const MULTI = purpose === 'multi', RIDE_P = purpose === 'ride' || purpose === 'endless' || MULTI, ENDLESS = purpose === 'endless';
   if (!NET.built) buildGraph(); if (!ATTR.built) buildAttributes();
   const all = lineCandidates(); let F = featuredLines();
   if (RIDE_P) { // 乗車のモードでは、おすすめの1つ目を東上本線、2つ目を越生線にする
@@ -2847,11 +2865,12 @@ function openLinePicker(purpose = 'game') {
   const groups = [['おすすめ', F], ...Object.keys(CAT).map(c => [CAT[c].name, all.filter(li => RL[li].cat === c && !F.includes(li))])].filter(g => g[1].length);
   const item = li => { const I = lineInfo(li), L = RL[li]; const rk = '';
     return `<button class="lp" data-li="${li}" data-k="${esc(L.dop + L.dl + L.line + I.st.map(i => RS[i].n + RS[i].kana).join(''))}">${chip(L)}<b>${rubyText(lineShort(li))}</b><small>${rubyText(L.dop.replace(/（.*）/, ''))}・${I.st.length}駅・端から端まで約${dur(I.diam)}</small>${rk ? `<em class="rk${rk}">${rk}</em>` : ''}</button>`; };
-  $('menu').innerHTML = RIDE_P ? `<h1 style="font-size:24px">${ENDLESS ? '♾ ずっと乗車 — 最初に乗る路線' : '🪟 車窓の旅 — 路線を選ぶ'}</h1>
-    <p class="lead">${ENDLESS ? '最初に乗る路線を選ぶと、すぐ出発します。終点に着くと、その駅を通るほかの路線（最近乗っていない路線を優先）に乗り換えて、遠いほうの終点へ向かいます。乗車中に N で「次の駅で乗り換え」もできます。' : '乗りたい路線を選んでください。次の画面で、乗る駅と降りる駅を選びます。'}</p>
+  $('menu').innerHTML = RIDE_P ? `<h1 style="font-size:24px">${MULTI ? '🎯 えらんだ路線で ずっと乗車 — 路線を選ぶ' : ENDLESS ? '♾ ずっと乗車 — 最初に乗る路線' : '🪟 車窓の旅 — 路線を選ぶ'}</h1>
+    <p class="lead">${MULTI ? '乗りたい路線をクリックして選んでください（2つ以上がおすすめ・最大30路線）。最初に選んだ路線の端から出発し、選んだ路線どうしが乗り換えられる駅や終点で、次の電車に乗り継ぎます。選んだ路線以外には乗りません。乗り換えできない路線がまじっているときは、ほかの路線を一通り乗ったあとにワープします。' : ENDLESS ? '最初に乗る路線を選ぶと、すぐ出発します。終点に着くと、その駅を通るほかの路線（最近乗っていない路線を優先）に乗り換えて、遠いほうの終点へ向かいます。乗車中に N で「次の駅で乗り換え」もできます。' : '乗りたい路線を選んでください。次の画面で、乗る駅と降りる駅を選びます。'}</p>
     <input id="lpq" type="text" placeholder="路線名・会社名・駅名で絞り込み（例：中央、小田急、高尾）" autocomplete="off">
+    ${MULTI ? '<div id="msel"></div>' : ''}
     <div id="lpl">${groups.map(([g, ls]) => `<div class="lg">${esc(g)}</div><div class="lgrid">${ls.map(item).join('')}</div>`).join('')}</div>
-    <div class="mm2"><button class="btn" id="lpBack">もどる</button><button class="btn" id="lpRand">おまかせ（ランダムな路線）</button></div>` : `<h1 style="font-size:24px">🚃 路線かくれんぼ</h1>
+    <div class="mm2"><button class="btn" id="lpBack">もどる</button><button class="btn" id="lpRand">${MULTI ? 'おまかせ（つながった路線を4つ選ぶ）' : 'おまかせ（ランダムな路線）'}</button></div>` : `<h1 style="font-size:24px">🚃 路線かくれんぼ</h1>
     <p class="lead">隠れ役は、選んだ路線のどこかの駅にいます。あなたもその路線だけで移動します。となりの駅まで近づくと「となりの駅！」で一気に絞れます。記録が「パー」（30分＋端から端までの時間の半分）以内ならSランク。</p>
     <div class="diffs">${Object.entries(DIFF).map(([k, d]) => `<button data-d="${k}" class="${k === pickDiff ? 'on' : ''}">${d.name}</button>`).join('')}<span>かんたんはパーが甘く、むずかしいは隠れ役のカードが1枚増えます</span></div>
     <input id="lpq" type="text" placeholder="路線名・会社名・駅名で絞り込み（例：東上、小田急、高尾）" autocomplete="off">
@@ -2859,6 +2878,7 @@ function openLinePicker(purpose = 'game') {
     <p class="note">路線は国土交通省「国土数値情報（鉄道データ）」の正式な路線名・区間です。たとえば山手線は品川〜新宿〜田端の区間で、環状運転の全体ではありません。地図の範囲（東経138.45°〜140.95°・北緯34.85°〜36.95°）の外の駅は含みません。</p>
     <div class="mm2"><button class="btn" id="lpBack">もどる</button><button class="btn" id="lpRand">ランダムな路線で遊ぶ</button></div>`;
   $('menu').style.display = 'block';
+  if (MULTI) { multiPickerInit(all); return; }
   if (RIDE_P) {
     $('menu').querySelectorAll('.lp').forEach(b => b.onclick = () => ENDLESS ? rideEndless(+b.dataset.li) : openRidePicker(+b.dataset.li));
   }
@@ -2882,6 +2902,42 @@ function retryGame() {
 window.addEventListener('keydown', e => {
   if ($('result').style.display === 'block' && GAME.ended && (e.code === 'Enter' || e.code === 'NumpadEnter')) { e.preventDefault(); e.stopPropagation(); retryGame(); }
 }, true);
+
+
+/* ---- えらんだ路線で ずっと乗車：路線を複数えらぶ画面 ---- */
+const MULTI_MAX = 30;
+function multiPickerInit(all) {
+  const sel = [];
+  const btns = [...$('menu').querySelectorAll('.lp')];
+  const draw = () => {
+    btns.forEach(b => { const k = sel.indexOf(+b.dataset.li); b.classList.toggle('sel', k >= 0); b.dataset.n = k >= 0 ? k + 1 : ''; });
+    const box = $('msel');
+    if (!sel.length) { box.innerHTML = '<div class="mshint">まだ路線を選んでいません。下の一覧から選んでください。</div>'; return; }
+    const G = multiGroups(new Set(sel));
+    const tot = new Set(sel.flatMap(l => lineInfo(l).st)).size;
+    let note = '';
+    if (sel.length === 1) note = '<span class="msw">1路線だけのときは、端から端までの往復をくり返します。</span>';
+    else if (G.length > 1) note = `<span class="msw">⚠ 乗り換えでつながっていない路線のまとまりが ${G.length}つあります（${G.map(g => g.map(l => rubyText(lineShort(l))).join('・')).join(' ／ ')}）。まとまりの間はワープで移ります。</span>`;
+    else note = '<span class="mok">✓ 選んだ路線は、すべて乗り換えでつながっています。</span>';
+    box.innerHTML = `<div class="msl">${sel.map((l, k) => `<span class="mchip" data-li="${l}">${k + 1}. ${chip(RL[l])}${rubyText(lineShort(l))}<small>${lineInfo(l).st.length}駅</small><button data-x="${l}" title="はずす">×</button></span>`).join('')}</div>
+      <div class="msf">${sel.length}路線・駅は合わせて${tot}駅（重なる駅は1つに数える）　${note}</div>
+      <div class="msb"><button class="btn" id="msClr">選択をすべて解除</button><button class="btn go" id="msGo">🚃 この${sel.length}路線で出発（1番目の「${rubyText(lineShort(sel[0]))}」から）</button></div>`;
+    box.querySelectorAll('[data-x]').forEach(x => x.onclick = e => { e.stopPropagation(); sel.splice(sel.indexOf(+x.dataset.x), 1); draw(); });
+    $('msClr').onclick = () => { sel.length = 0; draw(); };
+    $('msGo').onclick = () => rideMulti(sel.slice());
+  };
+  btns.forEach(b => b.onclick = () => { const li = +b.dataset.li, k = sel.indexOf(li);
+    if (k >= 0) sel.splice(k, 1); else if (sel.length >= MULTI_MAX) { toast(`選べるのは${MULTI_MAX}路線までです`); return; } else sel.push(li);
+    draw(); });
+  $('lpRand').onclick = () => { // ランダムな路線から、乗り換えでつながる路線をたどって4つ
+    sel.length = 0; const F = featuredLines(); let li = F[Math.floor(Math.random() * F.length)]; sel.push(li);
+    for (let n = 0; n < 40 && sel.length < 4; n++) {
+      const cand = new Set(); for (const l of sel) for (const s of lineInfo(l).st) for (const lj of RS[s].ls) if (!sel.includes(lj) && all.includes(lj) && lineInfo(lj).st.includes(s) && lineInfo(lj).st.length >= 3) cand.add(lj);
+      if (!cand.size) break; const c = [...cand]; sel.push(c[Math.floor(Math.random() * c.length)]);
+    }
+    draw(); $('msel').scrollIntoView({ block: 'nearest' }); };
+  draw();
+}
 
 /* ==========================================================================
    ラベル・ミニマップ・HUD
@@ -3176,17 +3232,18 @@ function rideStart(li, from, to, opt = {}) {
   const id = liveryKey(li, from, to), lv0 = L_[id];
   leg.livery = id; leg.mesh = liveryMeshes(id, lv0.palette ? lv0.palette[from % lv0.palette.length] : null);
   const cont = !!opt.cont; const keepView = cont ? RIDE.view : 0;
-  if (!cont) Object.assign(RIDE, { endless: !!opt.endless, n: 0, totKm: 0, totMin: 0, hist: [], seen: new Set(), paused: false });
+  if (!cont) Object.assign(RIDE, { endless: !!opt.endless, n: 0, totKm: 0, totMin: 0, hist: [], seen: new Set(), paused: false, allow: opt.allow || null, cnt: new Map(), prevLi: -1 });
   Object.assign(RIDE, { edges, sts: [from, ...edges.map(e => e.to)], stD: [0, ...edges.map(e => e.d1)], passK: 0, passMsg: null, mapKey: null, xferReq: false });
   const segs = rideBuild(0, 0, true);
   Object.assign(RIDE, { on: true, li, from, to, leg, segs, total: segs[segs.length - 1].t1, t: 0, view: keepView, off: cont ? RIDE.off : 0, yawS: null, ended: false, lastStop: from,
     scanT: 2, capT: 0, km: leg.km, d: 0, xferReq: false, nextT: 0 });
   RIDE.n++; RIDE.hist.push(li); if (RIDE.hist.length > 8) RIDE.hist.shift();
+  if (RIDE.cnt) RIDE.cnt.set(li, (RIDE.cnt.get(li) || 0) + 1);
   if (!cont) { RIDE.yawRef = S.yaw; S.pitch = RIDE_PITCH0; } selLine = -1; selStation = -1; closeStationInfo && closeStationInfo();
   $('menu').style.display = 'none'; $('backMenu').style.display = 'none'; $('rideEnd').style.display = 'none';
   document.body.classList.add('rideon'); $('rideHud').style.display = 'block'; $('rideFrame').style.display = 'block';
   if (cont) { rideHud(true); } else { rideSetView(0, true); rideHud(true); closeMtn(); }
-  toastH(cont ? `${stRuby(from)}で乗り換え ── ${trainRuby(L_[id].name)}（${rubyText(lineShort(li))}）で ${stRuby(to)} 方面へ` : RIDE.endless ? `ずっと乗車：${trainRuby(L_[id].name)}で ${stRuby(from)} から ${stRuby(to)} 方面へ出発します` : `${stRuby(from)} から ${stRuby(to)} まで、${trainRuby(L_[id].name)}の旅に出発します`, 4500);
+  toastH(opt.warp ? `🌀 えらんだ路線のうち、つながっていない ${rubyText(lineShort(li))} へワープ ── ${stRuby(from)} から ${stRuby(to)} 方面へ` : cont && opt.same ? `${stRuby(from)}から、そのまま ${rubyText(lineShort(li))}で ${stRuby(to)} 方面へ` : cont ? `${stRuby(from)}で乗り換え ── ${trainRuby(L_[id].name)}（${rubyText(lineShort(li))}）で ${stRuby(to)} 方面へ` : RIDE.endless ? `ずっと乗車：${trainRuby(L_[id].name)}で ${stRuby(from)} から ${stRuby(to)} 方面へ出発します` : `${stRuby(from)} から ${stRuby(to)} まで、${trainRuby(L_[id].name)}の旅に出発します`, 4500);
   canvas.focus();
 }
 function rideStop() {
@@ -3314,6 +3371,7 @@ function rideAccum() { // 乗った分を合計に足す（途中で乗り換え
   RIDE.totKm += km; RIDE.totMin += RIDE.t;
 }
 function rideNextPlan(at, midway) {
+  if (RIDE.allow) return rideMultiPlan(at, midway);
   // at 駅を通るほかの路線から、最近乗っていない路線を選び、遠いほうの終点へ
   const opts = [];
   for (const li of RS[at].ls) {
@@ -3340,10 +3398,110 @@ function rideNextPlan(at, midway) {
 function rideNext(at) {
   const P = rideNextPlan(at, false);
   if (!P) { RIDE.endless = false; rideArrive(); return; }
-  rideStart(P.li, at, P.to, { cont: true });
+  if (P.warp) { rideStart(P.li, P.from, P.to, { cont: true, warp: true }); return; }
+  rideStart(P.li, at, P.to, { cont: true, same: P.li === RIDE.li });
+}
+
+/* ---- えらんだ路線だけで ずっと乗車 ---- */
+// 路線 li の駅のうち、えらんだほかの路線にも乗り換えられる駅
+function multiJunctions(li) {
+  const I = lineInfo(li); const out = [];
+  for (const s of I.st) for (const lj of RS[s].ls) if (lj !== li && RIDE.allow.has(lj) && lineInfo(lj).st.includes(s)) { out.push(s); break; }
+  return out;
+}
+// えらんだ路線を、駅でつながっているグループに分ける
+function multiGroups(allow) {
+  const ls = [...allow], par = new Map(ls.map(l => [l, l]));
+  const f = x => par.get(x) === x ? x : (par.set(x, f(par.get(x))), par.get(x));
+  for (const a of ls) for (const s of lineInfo(a).st) for (const b of RS[s].ls) if (b !== a && allow.has(b) && lineInfo(b).st.includes(s)) par.set(f(a), f(b));
+  const g = new Map(); for (const l of ls) { const r = f(l); if (!g.has(r)) g.set(r, []); g.get(r).push(l); }
+  return [...g.values()];
+}
+function rideMultiPlan(at, midway) {
+  const A = RIDE.allow, cnt = l => RIDE.cnt.get(l) || 0;
+  // つながっていない路線のグループに、まだ乗っていない路線が残っていればワープする
+  if (!midway) {
+    const G = multiGroups(A); const myG = G.find(g => g.includes(RIDE.li)) || [];
+    const minMine = Math.min(...myG.map(cnt));
+    const others = G.filter(g => g !== myG && Math.min(...g.map(cnt)) < minMine);
+    if (myG.length && others.length && myG.every(l => cnt(l) >= 1)) {
+      const g = others[0]; const li = g.reduce((a, b) => cnt(b) < cnt(a) ? b : a);
+      const I = lineInfo(li); let a = I.ends[0], b = I.ends[1]; if (Math.random() < 0.5) [a, b] = [b, a];
+      return { warp: true, li, from: a, to: b };
+    }
+  }
+  // まだ乗っていない（乗った回数が少ない）路線があれば、そこへ向かう
+  if (!midway) { const P = rideMultiToward(at); if (P) return P; }
+  const opts = [];
+  for (const li of RS[at].ls) {
+    if (!A.has(li)) continue;
+    if (midway && li === RIDE.li) continue;
+    const I = lineInfo(li); if (!I.st.includes(at) || I.st.length < 2) continue;
+    const dj = dijkstra(at, { line: li });
+    const targets = new Set([...I.ends, ...multiJunctions(li)]);
+    for (const t of targets) {
+      if (t === at || !isFinite(dj.time[t]) || dj.time[t] < 3) continue;
+      // 着いた駅で乗り換えられる路線が、あまり乗っていない路線ほど高く評価
+      let nov = 0;
+      for (const lj of RS[t].ls) if (lj !== li && A.has(lj) && lineInfo(lj).st.includes(t)) nov = Math.max(nov, 1 / (1 + cnt(lj)));
+      if (!nov) nov = 0.15; // 行き止まり（折り返し）
+      const own = 1 / (1 + cnt(li) - (li === RIDE.li ? 1 : 0));
+      const back = li === RIDE.li && t === RIDE.from ? 0.15 : 1; // 来た道をすぐ戻るのは控えめに
+      const w = (0.6 * own + nov) * back * Math.min(2, 0.5 + dj.time[t] / 30);
+      opts.push({ li, to: t, w: w * w });
+    }
+  }
+  if (!opts.length) {
+    if (midway) return null;
+    const I = lineInfo(RIDE.li); const dj = dijkstra(at, { line: RIDE.li }); let best = -1, bt = 0;
+    for (const i of I.st) if (isFinite(dj.time[i]) && dj.time[i] > bt) { bt = dj.time[i]; best = i; }
+    return best >= 0 ? { li: RIDE.li, to: best } : null;
+  }
+  let r = Math.random() * opts.reduce((a, o) => a + o.w, 0);
+  for (const o of opts) { r -= o.w; if (r <= 0) return o; }
+  return opts[opts.length - 1];
+}
+// 乗った回数がいちばん少ない路線へ、えらんだ路線だけを乗り継いで向かう（最初の1区間を返す）
+function rideMultiToward(at) {
+  const A = RIDE.allow, cnt = l => RIDE.cnt.get(l) || 0, on = (l, s) => lineInfo(l).st.includes(s);
+  const here = RS[at].ls.filter(l => A.has(l) && on(l, at) && lineInfo(l).st.length >= 2);
+  if (!here.length) return null;
+  // 駅でつながる路線のグラフ（幅優先探索）
+  const par = new Map(here.map(l => [l, -1])), Q = [...here];
+  while (Q.length) { const a = Q.shift();
+    for (const s of lineInfo(a).st) for (const b of RS[s].ls) if (A.has(b) && !par.has(b) && on(b, s)) { par.set(b, a); Q.push(b); } }
+  const reach = [...par.keys()]; const m = Math.min(...reach.map(cnt)), M = Math.max(...reach.map(cnt));
+  if (m === M) return null; // みな同じ回数なら、ふつうの選び方へ
+  const T0 = reach.filter(l => cnt(l) === m);
+  // いちばん近い（乗り継ぎの少ない）ものを優先し、同じならランダム
+  const hops = l => { let n = 0; for (let x = l; par.get(x) !== -1; x = par.get(x)) n++; return n; };
+  const hm = Math.min(...T0.map(hops)); const Ts = T0.filter(l => hops(l) === hm);
+  const T = Ts[Math.floor(Math.random() * Ts.length)];
+  const path = []; for (let x = T; x !== -1; x = par.get(x)) path.unshift(x);
+  const L0 = path[0], dj = dijkstra(at, { line: L0 });
+  if (path.length === 1) { // いまの駅から乗れる：遠いほうの端へ（来た方向へすぐ戻らないように）
+    const I = lineInfo(L0); let best = -1, bt = 0;
+    for (const e of I.ends) if (e !== at && isFinite(dj.time[e]) && dj.time[e] > bt && !(L0 === RIDE.li && e === RIDE.from && I.ends.some(f => f !== e && f !== at))) { bt = dj.time[e]; best = e; }
+    if (best < 0) for (const e of I.st) if (isFinite(dj.time[e]) && dj.time[e] > bt) { bt = dj.time[e]; best = e; }
+    return best >= 0 ? { li: L0, to: best } : null;
+  }
+  // 次の路線 L1 に乗り換えられる、いちばん近い駅まで L0 で行く
+  const L1 = path[1]; let best = -1, bt = Infinity;
+  for (const s of lineInfo(L0).st) if (s !== at && on(L1, s) && isFinite(dj.time[s]) && dj.time[s] < bt) { bt = dj.time[s]; best = s; }
+  return best >= 0 ? { li: L0, to: best } : null;
+}
+// えらんだ路線で出発（list の1つ目の路線の端から）
+function rideMulti(list) {
+  if (!NET.built) buildGraph();
+  list = list.filter(li => lineInfo(li).st.length >= 2); if (!list.length) return;
+  const allow = new Set(list); const li0 = list[0]; const I = lineInfo(li0);
+  let a = I.ends[0]; if (Math.random() < 0.5) a = I.ends[1];
+  // 最初の1本は、えらんだ1つ目の路線に端から端まで乗る
+  const to = I.ends[0] === a ? I.ends[1] : I.ends[0];
+  rideStart(li0, a, to, { endless: true, allow });
 }
 function rideArrive() {
-  if (RIDE.endless) { RIDE.ended = true; rideAccum(); RIDE.nextT = 3; toastH(`終点 ${stRuby(RIDE.to)} に到着。乗り換えます…`, 2800); rideHud(false); return; }
+  if (RIDE.endless) { RIDE.ended = true; rideAccum(); RIDE.nextT = RIDE.allow ? 2.5 : 3; toastH(RIDE.allow ? `${stRuby(RIDE.to)} に到着。次の電車へ…` : `終点 ${stRuby(RIDE.to)} に到着。乗り換えます…`, 2800); rideHud(false); return; }
   RIDE.ended = true; const tm = RIDE.total;
   const e = $('rideEnd');
   e.innerHTML = `<h2>${stRuby(RIDE.to)}駅に到着しました</h2><p>${rubyText(lineTitle(RIDE.li))}　${stRuby(RIDE.from)} → ${stRuby(RIDE.to)}<br>約${RIDE.km.toFixed(1)}km・車内の時間で約${dur(tm)}・物語を見かけた山 ${RIDE.seen.size}座</p>
@@ -3362,8 +3520,8 @@ function rideHud(full) {
   const remain = Math.max(0, RIDE.total - RIDE.t), real = remain / RIDE_MULS[RIDE.mulI];
   const h = $('rideHud');
   if (full || !h.firstChild) {
-    h.innerHTML = `<div class="r0" id="rhMap"><div class="mcap" id="rhMapCap"></div><div class="mov" id="rhMapOv"></div><div class="mwrap" id="rhMapW"><div class="minner" id="rhMapIn"></div></div></div><div class="r1">${RIDE.endless ? '<span class="endl">♾ ずっと乗車 ' + RIDE.n + '本目</span>' : ''}${chip(RL[RIDE.li])}<b>${trainRuby(L_[RIDE.leg.livery].name)}</b>　${rubyText(lineShort(RIDE.li))}　${stRuby(RIDE.from)} → ${stRuby(RIDE.to)}${RIDE.endless ? '方面' : ''}</div>
-      <div class="r2"><span id="rhNext"></span><span id="rhRem"></span><span id="rhSpd"></span></div>
+    h.innerHTML = `<div class="r0" id="rhMap"><div class="mcap" id="rhMapCap"></div><div class="mov" id="rhMapOv"></div><div class="mwrap" id="rhMapW"><div class="minner" id="rhMapIn"></div></div></div><div class="r1">${RIDE.endless ? '<span class="endl">' + (RIDE.allow ? '🎯 えらんだ' + RIDE.allow.size + '路線で ずっと乗車 ' : '♾ ずっと乗車 ') + RIDE.n + '本目</span>' : ''}${chip(RL[RIDE.li])}<b>${trainRuby(L_[RIDE.leg.livery].name)}</b>　${rubyText(lineShort(RIDE.li))}　${stRuby(RIDE.from)} → ${stRuby(RIDE.to)}${RIDE.endless ? '方面' : ''}</div>
+      <div class="r2"><span id="rhNext"></span><span id="rhRem"></span><span id="rhSpd"></span></div>${RIDE.allow ? `<div class="r6">えらんだ路線：${[...RIDE.allow].map(l => `<span class="${l === RIDE.li ? 'cur' : ''}">${chip(RL[l])}${rubyText(lineShort(l))} ${RIDE.cnt.get(l) || 0}回</span>`).join('')}</div>` : ''}
       <div class="r3">${VIEW_NAME.map((n, k) => `<button data-v="${k}" class="${k === RIDE.view ? 'on' : ''}" title="Shift＋${['↑', '←', '→', '↓'][k]}">${['↑', '←', '→', '↓'][k]} ${n}</button>`).join('')}<button id="rhPause">${RIDE.paused ? '▶ 再開' : '⏸ 一時停止'} [P]</button><button id="rhEx">高さ強調 ×${EXAGS[S.exI]} [E]</button><button id="rhStop" class="${RIDE.stopAll ? 'on' : ''}" title="オフにすると途中の駅を通過して、終点まで止まらずに走ります">🚉 各駅停車 ${RIDE.stopAll ? 'ON' : 'OFF'} [K]</button><button id="rhStory" class="${RIDE.storyOn ? 'on' : ''}" title="窓から見える山のお話を出すかどうか">📖 お話 ${RIDE.storyOn ? 'ON' : 'OFF'} [O]</button>${RIDE.endless ? `<button id="rhXfer" class="${RIDE.xferReq ? 'on' : ''}">⇄ 次の駅で乗り換え [N]</button>` : ''}<button id="rhMenu">メニュー</button></div>
       <div class="r5"><span>運行速度</span>${RIDE_MULS.map((m, k) => `<button data-k="${k}" class="${k === RIDE.mulI ? 'on' : ''}">${m === 1 ? '実際の速さ' : '×' + m}</button>`).join('')}<small>1〜6 キー ／ スペース長押しで10倍の早送り ／ 十字キーで見回す・Shift＋十字キーで窓の切り替え・R で向きを戻す</small></div>
       <div class="r4" id="rhCap"></div>`;
@@ -3381,10 +3539,10 @@ function rideHud(full) {
   }
   $('rhEx').textContent = `高さ強調 ×${EXAGS[S.exI]} [E]`;
   { const pm = RIDE.passMsg && !s.wait ? `　<span class="pass">${stRuby(RIDE.sts[RIDE.passMsg.k])}を通過</span>` : '';
-    const nh = RIDE.ended ? (RIDE.endless ? `終点 ${stRuby(RIDE.to)}・乗り換え中` : '終点に到着') : s.wait ? `ただいま ${stRuby(s.at)}に停車中` :
+    const nh = RIDE.ended ? (RIDE.endless ? (RIDE.allow ? `${stRuby(RIDE.to)}・次の電車を待っています` : `終点 ${stRuby(RIDE.to)}・乗り換え中`) : '終点に到着') : s.wait ? `ただいま ${stRuby(s.at)}に停車中` :
       (next === RIDE.to ? (nextSt === next ? `次は 終点 ${stRuby(next)}` : `次は ${stRuby(nextSt)}（通過）・停車は 終点 ${stRuby(next)}`) : nextSt === next ? `次は ${stRuby(next)}` : `次は ${stRuby(nextSt)}（通過）・次の停車は ${stRuby(next)}`) + pm;
     const el = $('rhNext'); if (el._h !== nh) { el._h = nh; el.innerHTML = nh; } }
-  $('rhRem').textContent = RIDE.endless ? (RIDE.ended ? '' : `終点まで 車内時間 ${dur(remain)}`) + `　これまで ${RIDE.n}本・約${Math.round(RIDE.totKm + (RIDE.ended ? 0 : RIDE.km * RIDE.d / (RIDE.leg.path.D[RIDE.leg.path.D.length - 1] || 1)))}km` : RIDE.ended ? '' : `到着まで 車内時間 ${dur(remain)}（実時間 約${real < 1 ? Math.max(1, Math.round(real * 60)) + '秒' : dur(real)}）`;
+  $('rhRem').textContent = RIDE.endless ? (RIDE.ended ? '' : `${RIDE.allow ? '降りる駅' : '終点'}まで 車内時間 ${dur(remain)}`) + `　これまで ${RIDE.n}本・約${Math.round(RIDE.totKm + (RIDE.ended ? 0 : RIDE.km * RIDE.d / (RIDE.leg.path.D[RIDE.leg.path.D.length - 1] || 1)))}km` : RIDE.ended ? '' : `到着まで 車内時間 ${dur(remain)}（実時間 約${real < 1 ? Math.max(1, Math.round(real * 60)) + '秒' : dur(real)}）`;
   $('rhSpd').textContent = `${S.keys.has('Space') ? '早送り中（×' + RIDE_MULS[RIDE.mulI] * 10 + '）' : ''}${RIDE.paused ? '一時停止中' : ''}`;
   h.querySelectorAll('.r5 button[data-k]').forEach(b => b.classList.toggle('on', +b.dataset.k === RIDE.mulI));
 }
